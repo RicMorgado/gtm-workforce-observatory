@@ -298,3 +298,11 @@ The focus is on analytical modeling, metric definition, SQL marts, and dashboard
 ## Author
 
 Built by Ricardo Morgado as a practical People Analytics and Grafana case study.
+
+## Live dashboard snapshot
+
+A public Grafana snapshot is available here:
+
+https://snapshots.raintank.io/dashboard/snapshot/OdEP1SgVlY9evqPlILyyHKUjOYgfFf9L
+
+The snapshot is a frozen, publicly viewable version of the dashboard. It does not require access to the local PostgreSQL database or local Grafana instance.
