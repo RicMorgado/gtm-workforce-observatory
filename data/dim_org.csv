@@ -1,0 +1,6 @@
+org_id,org_name,business_unit,region,is_gtm
+ORG001,Sales,GTM,EMEA,true
+ORG002,Customer Success,GTM,EMEA,true
+ORG003,Marketing,GTM,Global,true
+ORG004,People,G&A,Global,false
+ORG005,Engineering,R&D,Global,false

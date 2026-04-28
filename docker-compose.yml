@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: workforce_postgres
+    environment:
+      POSTGRES_DB: workforce
+      POSTGRES_USER: workforce_user
+      POSTGRES_PASSWORD: workforce_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data:/data
+      - ./sql:/docker-entrypoint-initdb.d
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: workforce_grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - renderer
+    environment:
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: workforce_render_token_2026
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+  renderer:
+    image: grafana/grafana-image-renderer:latest
+    container_name: workforce_renderer
+    environment:
+      AUTH_TOKEN: workforce_render_token_2026
+
+volumes:
+  postgres_data:
+  grafana_data:
